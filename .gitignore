@@ -3,6 +3,13 @@
 !/.gitignore
 !/LICENSE
 !/README.md
+!/docs/
+!/docs/images/
+!/docs/images/library.png
+!/docs/images/release-check.png
+!/docs/images/missing-dark.png
+!/docs/images/confirm.png
+!/docs/images/handoff.png
 !/skills/
 !/skills/douyin-card-release/
 !/skills/douyin-card-release/SKILL.md
