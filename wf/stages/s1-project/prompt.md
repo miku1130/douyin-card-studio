@@ -1,0 +1,1 @@
+读官方准入规则并确认工具为最新版。优先使用原工程。已有目录用 attach 绑定；经明确授权新建或拉取后执行 create 或 pull，create 后核对项目 ID 再 pull 到空目录。不得覆盖原工程。检查项目名、唯一绑定、冲突与八项官方技能：generate、design、capability、browser、game-perf、game-remix、optimize、llm。个人页按 post-card-differences.md。

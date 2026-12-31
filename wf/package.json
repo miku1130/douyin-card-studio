@@ -1,0 +1,9 @@
+{
+  "name": "local-card-workflow",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "bin": { "wf": "./wf.mjs" },
+  "engines": { "node": ">=22.15" },
+  "scripts": { "test": "node --test test/*.test.mjs" }
+}

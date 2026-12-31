@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>作品库 · 卡片工作台</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./studio.css">
+  <script defer src="./studio.js"></script>
+  <script defer src="./manage.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 24 24"><path d="M4 8V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1M3 12l3-3m-3 3 3 3"/><rect x="8" y="8" width="13" height="13" rx="3"/><path d="m13 12 4 2.5-4 2.5z" fill="currentColor" stroke-width="1"/></symbol>
+  <symbol id="phone" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M11 18.5h2"/></symbol>
+  <symbol id="refresh" viewBox="0 0 24 24"><path d="M20 5v5h-5M4 19v-5h5M4.5 9a8 8 0 0 1 14.8-.3L20 10M4 14l.7 1.3A8 8 0 0 0 19.5 15"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6 4.7a1 1 0 0 1 1.5-.87l13 7.3a1 1 0 0 1 0 1.74l-13 7.3A1 1 0 0 1 6 19.3z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="cloud" viewBox="0 0 24 24"><path d="M6 19a5 5 0 0 1-1-9.9 7 7 0 0 1 13.5 1A4.5 4.5 0 0 1 18 19Z"/></symbol>
+  <symbol id="back" viewBox="0 0 24 24"><path d="m10 5-7 7 7 7M3 12h18"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+</svg>
+<header><div class="wrap bar">
+  <div class="brand"><svg><use href="#logo"/></svg>卡片工作台</div>
+  <div class="grow"></div>
+  <button id="theme" aria-label="切换深浅色" title="切换深浅色"><svg viewBox="0 0 24 24"><path d="M20 14A9 9 0 0 1 10 4a8.7 8.7 0 1 0 10 10Z"/></svg></button>
+  <button id="share" aria-label="手机访问" hidden><svg><use href="#phone"/></svg>手机访问</button>
+  <button class="primary" id="sync" disabled><svg><use href="#refresh"/></svg>同步抖音</button>
+</div></header>
+<main class="wrap" id="library">
+  <div class="heading"><h1>作品库</h1><span id="count"></span><span id="source" role="status">读取本地作品…</span>
+    <label><svg><use href="#search"/></svg><input type="search" id="query" aria-label="搜索作品" placeholder="搜索作品" autocomplete="off"></label>
+  </div>
+  <nav id="filters" aria-label="筛选作品">
+    <button data-filter="all" aria-pressed="true">全部作品</button><button data-filter="h5">H5 试玩</button><button data-filter="linked">抖音沙箱</button><button data-filter="online">已发布</button>
+  </nav>
+  <p id="notice" role="status" hidden></p>
+  <section id="gallery" aria-label="作品列表"></section>
+  <div id="empty" hidden><h2>没有匹配的作品</h2><button id="clear">清除筛选</button></div>
+  <footer>版本与审核显示最近一次查询结果，打开作品可单独核对。H5 为独立原型。</footer>
+</main>
+<template id="tile"><button class="tile"><span class="art"></span><strong></strong><span class="meta"></span><span class="launch"><svg><use/></svg><span></span></span></button></template>
+<dialog id="player" aria-labelledby="name">
+  <div class="player-head"><button id="leave" aria-label="返回作品库"><svg><use href="#back"/></svg></button><h2 id="name"></h2><span class="grow"></span>
+    <button id="info">管理与发布</button><button id="restart" aria-label="重新试玩" title="重新试玩"><svg><use href="#refresh"/></svg></button>
+  </div>
+  <div class="stage">
+    <aside>
+      <nav id="modes" aria-label="试玩方式"><button data-mode="h5">H5 试玩</button><button data-mode="card">抖音卡面</button><button data-mode="landing">落地页</button><button data-mode="qr">真机码</button></nav>
+      <p id="hint"></p>
+      <button class="primary" id="connect" hidden></button>
+      <p id="feedback" role="status" hidden></p>
+      <div id="description"></div>
+    </aside>
+    <div id="screen"></div>
+  </div>
+</dialog>
+<dialog id="details" class="pop"><div class="bar"><h2>管理与发布</h2><span class="grow"></span><button aria-label="关闭" class="close"><svg><use href="#x"/></svg></button></div>
+  <div id="review"></div><nav id="tools" aria-label="作品管理"><button data-tool="review">审核进度</button><button data-tool="release">发布流程</button><button data-tool="metrics">运营数据</button></nav>
+  <section id="panel"></section><p id="result" role="status"></p>
+</dialog>
+<dialog id="approval" class="pop"><h2 id="intent"></h2><p id="warning"></p>
+  <input id="reason" aria-label="撤回原因" placeholder="填写撤回原因" maxlength="60" hidden>
+  <input id="confirm-title" aria-label="输入作品名称" placeholder="请输入作品名称确认" autocomplete="off">
+  <div class="bar"><button class="close">取消</button><button class="primary" id="proceed" disabled>确认操作</button></div>
+</dialog>
+<dialog class="pop" id="sharing"><div class="bar"><h2>手机访问</h2><span class="grow"></span><button aria-label="关闭" class="close"><svg><use href="#x"/></svg></button></div>
+  <section id="setup"><p>手机和电脑连接同一个可信 Wi-Fi。选择本机地址，临时开放作品库，30 分钟后自动关闭。</p><select id="addresses" aria-label="本机地址"></select><button class="primary" id="start">开启手机访问</button></section>
+  <section id="active" hidden><p>用手机浏览器打开下方地址，在电脑上确认手机显示的配对编号。</p><strong id="link"></strong><p id="expires"></p><div id="requests"></div><button id="stop">关闭手机访问</button></section>
+  <p id="share-error" role="status"></p>
+</dialog>
+<dialog id="pair" class="pop"><h2>连接作品库</h2><p id="pair-text">正在联系电脑…</p><strong id="number"></strong></dialog>
+<dialog id="zoom" class="pop" aria-labelledby="zoom-name"><div class="bar"><h2 id="zoom-name"></h2><span class="grow"></span><button class="close">关闭</button></div><img alt=""></dialog>
+<dialog id="send" class="pop" aria-labelledby="send-title">
+  <h2 id="send-title">确认提交审核</h2><p id="target"></p><div id="proof"></div>
+  <p id="impact"></p><p id="clock"></p>
+  <label for="sign">输入完整作品名确认</label><input id="sign" autocomplete="off" spellcheck="false">
+  <div class="flow"><button id="abort">取消</button><button class="primary" id="accept" disabled>确认提交</button></div>
+</dialog>
+</body>
+</html>

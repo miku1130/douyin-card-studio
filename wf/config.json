@@ -1,0 +1,8 @@
+{
+  "platform": "douyin-card",
+  "default": {
+    "agent": "human",
+    "model": null
+  },
+  "stages": {}
+}
